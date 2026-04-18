@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Didu! 🎂💖</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Great+Vibes&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fad0c4, #a1c4fd);
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      text-align: center;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .container {
+      z-index: 10;
+      max-width: 90%;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4.5rem;
+      margin: 0 0 20px;
+      text-shadow: 0 0 20px #ff69b4, 0 0 40px #ffd700;
+      animation: glow 2s infinite alternate;
+    }
+
+    .message {
+      font-size: 1.8rem;
+      max-width: 700px;
+      margin: 20px auto;
+      line-height: 1.6;
+      text-shadow: 0 0 10px rgba(0,0,0,0.3);
+    }
+
+    .cake {
+      width: 280px;
+      height: 200px;
+      margin: 30px auto;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .cake-base {
+      width: 100%;
+      height: 120px;
+      background: linear-gradient(#ff6b6b, #ff8e53);
+      border-radius: 50% 50% 20% 20%;
+      position: relative;
+      box-shadow: 0 20px 30px rgba(0,0,0,0.3);
+    }
+
+    .cake-layer {
+      width: 85%;
+      height: 50px;
+      background: linear-gradient(#4ecdc4, #45b7d1);
+      margin: 0 auto;
+      border-radius: 50%;
+      position: absolute;
+      top: -40px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .candle {
+      position: absolute;
+      width: 12px;
+      height: 60px;
+      background: #fff;
+      top: -80px;
+      border-radius: 5px;
+      box-shadow: 0 0 15px #ffd700;
+    }
+
+    .flame {
+      position: absolute;
+      top: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 30px;
+      background: #ffeb3b;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      animation: flicker 0.3s infinite alternate;
+      box-shadow: 0 0 20px #ff9800, 0 0 30px #f44336;
+    }
+
+    .flame::after {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 15px;
+      background: #fff;
+      border-radius: 50%;
+    }
+
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1); }
+      100% { transform: translateX(-50%) scale(1.15); }
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 15px 40px;
+      font-size: 1.5rem;
+      background: #ff69b4;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(255,105,180,0.4);
+      transition: all 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background: #ff1493;
+    }
+
+    .balloons {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .balloon {
+      position: absolute;
+      font-size: 50px;
+      animation: float 15s linear infinite;
+      opacity: 0.9;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); }
+      100% { transform: translateY(-100vh) rotate(360deg); }
+    }
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      animation: confetti-fall 6s linear infinite;
+    }
+
+    @keyframes confetti-fall {
+      0% { transform: translateY(-100vh) rotate(0deg); }
+      100% { transform: translateY(100vh) rotate(720deg); }
+    }
+
+    .glow-text {
+      animation: glow 2s infinite alternate;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1 class="glow-text">Happy Birthday Didu! 🎉🎂💖</h1>
+    
+    <div class="message">
+      Dear Didu,<br><br>
+      You are the sweetest, kindest, and most loving person in the world! 🌸<br>
+      Thank you for all the hugs, stories, and delicious food you always make.<br>
+      May your day be filled with endless joy, laughter, and all the happiness you deserve.<br><br>
+      I love you more than all the stars in the sky! ✨<br><br>
+      Have the most magical birthday ever! 🥳
+    </div>
+
+    <!-- Interactive Cake -->
+    <div class="cake" id="cake" onclick="blowCandles()">
+      <div class="cake-layer"></div>
+      <div class="cake-base"></div>
+      
+      <!-- Candles -->
+      <div class="candle" style="left: 25%;"><div class="flame" id="flame1"></div></div>
+      <div class="candle" style="left: 45%;"><div class="flame" id="flame2"></div></div>
+      <div class="candle" style="left: 65%;"><div class="flame" id="flame3"></div></div>
+    </div>
+
+    <p style="margin:10px; font-size:1.3rem;">👆 Click the cake or blow into your mic to blow out the candles! 🎂</p>
+
+    <button onclick="launchFireworks()">Make Fireworks Explode! 🎆</button>
+  </div>
+
+  <!-- Floating Balloons -->
+  <div class="balloons" id="balloons"></div>
+
+  <!-- Audio -->
+  <audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    // Background Music (plays on first interaction)
+    const music = document.getElementById('bgMusic');
+    
+    function playMusic() {
+      music.volume = 0.6;
+      music.play().catch(() => {});
+    }
+
+    // Create floating balloons
+    function createBalloons() {
+      const balloonsContainer = document.getElementById('balloons');
+      const emojis = ['🎈', '🎉', '❤️', '🌸', '🦋', '🍭'];
+      
+      for (let i = 0; i < 25; i++) {
+        const balloon = document.createElement('div');
+        balloon.className = 'balloon';
+        balloon.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        balloon.style.left = Math.random() * 100 + 'vw';
+        balloon.style.animationDuration = (Math.random() * 10 + 12) + 's';
+        balloon.style.animationDelay = '-' + Math.random() * 15 + 's';
+        balloonsContainer.appendChild(balloon);
+      }
+    }
+
+    // Continuous confetti
+    function continuousConfetti() {
+      setInterval(() => {
+        confetti({
+          particleCount: 80,
+          spread: 70,
+          origin: { y: 0.6 }
+        });
+      }, 800);
+    }
+
+    // Fireworks
+    function launchFireworks() {
+      playMusic();
+      for (let i = 0; i < 8; i++) {
+        setTimeout(() => {
+          confetti({
+            particleCount: 150,
+            spread: 100,
+            origin: { x: Math.random(), y: Math.random() - 0.2 }
+          });
+        }, i * 200);
+      }
+    }
+
+    // Blow out candles (click + microphone support)
+    let candlesLit = true;
+    
+    function blowCandles() {
+      if (!candlesLit) return;
+      
+      playMusic();
+      
+      const flames = document.querySelectorAll('.flame');
+      flames.forEach((flame, index) => {
+        setTimeout(() => {
+          flame.style.transition = 'all 0.8s';
+          flame.style.opacity = '0';
+          flame.style.transform = 'translateX(-50%) scale(0)';
+        }, index * 150);
+      });
+
+      candlesLit = false;
+      
+      // Big confetti burst
+      confetti({
+        particleCount: 300,
+        spread: 120,
+        origin: { y: 0.7 }
+      });
+      
+      setTimeout(() => {
+        alert("🎉 Candles blown out! Make a wish, Didu! ✨");
+      }, 1200);
+    }
+
+    // Microphone blow detection (super cool feature)
+    async function enableBlowDetection() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const source = audioContext.createMediaStreamSource(stream);
+        const analyser = audioContext.createAnalyser();
+        source.connect(analyser);
+        
+        const dataArray = new Uint8Array(analyser.frequencyBinCount);
+        
+        setInterval(() => {
+          analyser.getByteFrequencyData(dataArray);
+          let volume = dataArray.reduce((a, b) => a + b) / dataArray.length;
+          
+          if (volume > 60 && candlesLit) {
+            blowCandles();
+          }
+        }, 100);
+      } catch(e) {
+        console.log("Microphone access denied - click cake instead!");
+      }
+    }
+
+    // Initialize everything
+    window.onload = () => {
+      createBalloons();
+      continuousConfetti();
+      enableBlowDetection();
+      
+      // Auto play music after first click anywhere
+      document.body.addEventListener('click', playMusic, { once: true });
+      
+      // Random extra confetti every few seconds
+      setInterval(() => {
+        confetti({ particleCount: 50, spread: 50, origin: { x: Math.random(), y: Math.random() } });
+      }, 3000);
+    };
+  </script>
+</body>
+</html>
